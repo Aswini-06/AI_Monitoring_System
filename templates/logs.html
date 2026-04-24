@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>System Logs</title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial;
+            background: #020617;
+            color: white;
+        }
+
+        h1 {
+            text-align: center;
+            margin-top: 20px;
+        }
+
+        .container {
+            width: 90%;
+            margin: auto;
+            margin-top: 30px;
+            position: relative;
+        }
+
+        .top-actions {
+            position: absolute;
+            top: -50px;
+            right: 0;
+        }
+
+        .clear-btn {
+            background: #ef4444;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: bold;
+            transition: background 0.3s;
+        }
+
+        .clear-btn:hover {
+            background: #dc2626;
+        }
+
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 40px;
+        }
+
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #334155;
+            text-align: center;
+        }
+
+        th {
+            background: #1e293b;
+        }
+
+        tr:hover {
+            background: #1e293b;
+        }
+
+        img {
+            width: 80px;
+            height: 80px;
+            border-radius: 10px;
+            border: 2px solid #22c55e;
+        }
+
+        .back-btn {
+            display: block;
+            margin: 20px auto;
+            padding: 10px 20px;
+            background: #6366f1;
+            border: none;
+            border-radius: 8px;
+            color: white;
+            cursor: pointer;
+        }
+
+        .delete-btn {
+            background: rgba(239, 68, 68, 0.2);
+            color: #f87171;
+            border: 1px solid #ef4444;
+            padding: 5px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.3s;
+        }
+
+        .delete-btn:hover {
+            background: #ef4444;
+            color: white;
+        }
+
+        .section-title {
+            margin-top: 30px;
+            margin-bottom: 10px;
+            font-size: 24px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>📊 System Logs</h1>
+
+<div class="container">
+    <div class="top-actions">
+        <form action="/clear_logs" method="POST" onsubmit="return confirm('Are you sure you want to clear ALL logs? This cannot be undone.');">
+            <button type="submit" class="clear-btn">🗑️ Clear All Logs</button>
+        </form>
+    </div>
+
+    <!-- ATTENDANCE LOG -->
+    <div class="section-title">✅ Attendance Records</div>
+
+    <table>
+        <tr>
+            <th>Name</th>
+            <th>Reg No</th>
+            <th>Date & Time</th>
+            <th>Action</th>
+        </tr>
+
+        {% for row in attendance %}
+        <tr>
+            <td>{{ row.name }}</td>
+            <td>{{ row.reg_no }}</td>
+            <td>{{ row.time }}</td>
+            <td>
+                <form action="/delete_attendance/{{ row.id }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete this record?');">
+                    <button type="submit" class="delete-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- UNKNOWN PERSON LOG -->
+    <div class="section-title">🚨 Unknown Person Alerts</div>
+
+    <table>
+        <tr>
+            <th>Image</th>
+            <th>Date & Time</th>
+            <th>Action</th>
+        </tr>
+
+        {% for row in unknowns %}
+        <tr>
+            <td>
+                <img src="{{ row.image }}" alt="Unknown">
+            </td>
+            <td>{{ row.time }}</td>
+            <td>
+                <form action="/delete_unknown/{{ row.id }}" method="POST" style="display:inline;" onsubmit="return confirm('Delete this record?');">
+                    <button type="submit" class="delete-btn">Delete</button>
+                </form>
+            </td>
+        </tr>
+        {% endfor %}
+    </table>
+
+    <!-- BACK BUTTON -->
+    <a href="/security_dashboard">
+        <button class="back-btn">⬅ Back to Dashboard</button>
+    </a>
+
+</div>
+
+</body>
+</html>

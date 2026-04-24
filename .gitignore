@@ -1,0 +1,25 @@
+# Virtual Environment
+env/
+venv/
+.env
+
+# Python Cache
+__pycache__/
+*.py[cod]
+
+# Large AI Models (GitHub has 100MB limit)
+models/*.pth
+*.pt
+yolov8n.pt
+yolov8n-face.pt
+
+# Data & Logs
+dataset/
+static/unknowns/
+flask_log.txt
+*.db
+system.db
+
+# OS Files
+.DS_Store
+Thumbs.db
